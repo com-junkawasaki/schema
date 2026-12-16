@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/schema
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.graphdslschemaregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/schema")
+  (:iri-base "https://itonami.cloud/ns/graph-dsl-schema-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :graph-dsl-schema-registry/SchemaDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/schemaId)
+    (:required [:graph-dsl-schema-registry/schemaId :graph-dsl-schema-registry/formatName :graph-dsl-schema-registry/filePath :graph-dsl-schema-registry/version :graph-dsl-schema-registry/isActive])
+    (:invariant "A ValidationRun must reference a SchemaDefinition where isActive is true.")
+    (:meaning "Enforces that only active schema definitions can be used for validation runs."))
+
+  (class :graph-dsl-schema-registry/GraphInstance
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/graphId)
+    (:required [:graph-dsl-schema-registry/graphId :graph-dsl-schema-registry/formatName :graph-dsl-schema-registry/vertexCount :graph-dsl-schema-registry/edgeCount :graph-dsl-schema-registry/isHypergraph :graph-dsl-schema-registry/sampleFilePath :graph-dsl-schema-registry/loadedAt :graph-dsl-schema-registry/schemaId :graph-dsl-schema-registry/attrId])
+    (:invariant "GraphInstance.formatName must equal SchemaDefinition.formatName for the linked defining schema.")
+    (:meaning "Ensures that a GraphInstance's formatName matches the formatName of its defining SchemaDefinition."))
+
+  (class :graph-dsl-schema-registry/ValidationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/runId)
+    (:required [:graph-dsl-schema-registry/runId :graph-dsl-schema-registry/status :graph-dsl-schema-registry/errorCount :graph-dsl-schema-registry/durationMs :graph-dsl-schema-registry/executedAt :graph-dsl-schema-registry/graphId])
+    (:invariant "If a GraphInstance uses the UWI format, it must have exactly two VertexParts linked via graphInstanceContainsPart.")
+    (:meaning "Guarantees that bipartite graphs have exactly two VertexParts with isBipartiteSide set to true."))
+
+  (class :graph-dsl-schema-registry/VertexPart
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/partId)
+    (:required [:graph-dsl-schema-registry/partId :graph-dsl-schema-registry/partLabel :graph-dsl-schema-registry/vertexCount :graph-dsl-schema-registry/isBipartiteSide :graph-dsl-schema-registry/graphId :graph-dsl-schema-registry/entryId])
+    (:invariant "For every IncidenceEntry, the edgeRef must resolve to an edge present in the graphInstance's edge set.")
+    (:meaning "Validates that every edge referenced in an IncidenceEntry exists within the owning GraphInstance."))
+
+  (class :graph-dsl-schema-registry/EdgeAttribute
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/attrId)
+    (:required [:graph-dsl-schema-registry/attrId :graph-dsl-schema-registry/attrKey :graph-dsl-schema-registry/attrValue :graph-dsl-schema-registry/attrType])
+    (:invariant "If GraphInstance.isHypergraph is true, the defining SchemaDefinition format must be VE, VEI, or SPIN.")
+    (:meaning "Enforces that hyperedges (edges with 3+ endpoints) are only permitted in formats that support them."))
+
+  (class :graph-dsl-schema-registry/IncidenceEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :graph-dsl-schema-registry/entryId)
+    (:required [:graph-dsl-schema-registry/entryId :graph-dsl-schema-registry/vertexRef :graph-dsl-schema-registry/edgeRef :graph-dsl-schema-registry/position])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single entry in an incidence list (i field) mapping a vertex to an edge, used in VEI, UWI, and SPIN formats."))
+
+  (relation :graph-dsl-schema-registry/schemaDefinesFormat
+    (:from :graph-dsl-schema-registry/SchemaDefinition)
+    (:to :graph-dsl-schema-registry/GraphInstance)
+    (:foreign-key :graph-dsl-schema-registry/schemaId))
+
+  (relation :graph-dsl-schema-registry/graphInstanceValidatedBy
+    (:from :graph-dsl-schema-registry/GraphInstance)
+    (:to :graph-dsl-schema-registry/ValidationRun)
+    (:foreign-key :graph-dsl-schema-registry/graphId))
+
+  (relation :graph-dsl-schema-registry/graphInstanceContainsPart
+    (:from :graph-dsl-schema-registry/GraphInstance)
+    (:to :graph-dsl-schema-registry/VertexPart)
+    (:foreign-key :graph-dsl-schema-registry/graphId))
+
+  (relation :graph-dsl-schema-registry/edgeAttributeBelongsToEdge
+    (:from :graph-dsl-schema-registry/EdgeAttribute)
+    (:to :graph-dsl-schema-registry/GraphInstance)
+    (:foreign-key :graph-dsl-schema-registry/attrId))
+
+  (relation :graph-dsl-schema-registry/incidenceEntryLinksVertexToEdge
+    (:from :graph-dsl-schema-registry/IncidenceEntry)
+    (:to :graph-dsl-schema-registry/VertexPart)
+    (:foreign-key :graph-dsl-schema-registry/entryId))
+
+  (cross-relation :graph-dsl-schema-registry/graphDslSchemaRegistryToRepositoryAnchor
+    (:from :graph-dsl-schema-registry/SchemaDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :graph-dsl-schema-registry/repositoryAnchorId))
+
+  (cross-relation :graph-dsl-schema-registry/graphDslSchemaRegistryToCanonicalParent
+    (:from :graph-dsl-schema-registry/SchemaDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :graph-dsl-schema-registry/canonicalTargetId))
+
+  (action :graph-dsl-schema-registry/register-schema-definition
+    (:target :graph-dsl-schema-registry/SchemaDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new graph DSL schema definition into the registry, assigning a version and activating it."))
+
+  (action :graph-dsl-schema-registry/validate-graph-instance
+    (:target :graph-dsl-schema-registry/ValidationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the validate.js script against a graph instance and records the validation outcome."))
+
+  (action :graph-dsl-schema-registry/deactivate-schema-version
+    (:target :graph-dsl-schema-registry/SchemaDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a schema definition version as inactive, preventing new graph instances from being validated against it."))
+
+  (action :graph-dsl-schema-registry/promote-vertex-part
+    (:target :graph-dsl-schema-registry/VertexPart)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a vertex partition to a bipartite side designation, enforcing U/W naming conventions."))
+
+  (action :graph-dsl-schema-registry/attach-edge-attribute
+    (:target :graph-dsl-schema-registry/EdgeAttribute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attaches a physical or structural attribute to an edge within a graph instance."))
+
+)

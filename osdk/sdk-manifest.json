@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-schema-v1",
+  "ontologyApiName": "comJunkawasakiSchema",
+  "ontologySha256": "a76149c4bc1f803206e411192c63b8df3f902838544b9913f6ddc029f1f0c1b3",
+  "ontologyMetadataSha256": "34228eba2272588c7339784e9e321632511ceba2947090a630d941971997578a",
+  "sdkTreeSha256": "623c5bfd9f859c96cf9332d93337b32268512f6977fe49c64a1166c8890ecbe7",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "934f71daec263218ac4ce97b31fb3a2afb420a3428ffd970d43677d71aa2122d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1cd143a807215fa1497fd4524235afee8253ba44b3df3d19bcc0b577086fd2ef"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0f6da2fac9b7bc5c9a29ca834d9fe68d8fde3539864da88ee868c44f7a51a27f"
+    },
+    {
+      "path": "sdk/ontology/actions/attachEdgeAttribute.ts",
+      "sha256": "aded560e2aa8044ea816c748fe95a284da3515858f9a0e0da92e7b43e015079c"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateSchemaVersion.ts",
+      "sha256": "cd8f70facfee800b18a6f36b073ac4252ec778c42d99b646aed67d2a68bd539f"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteVertexPart.ts",
+      "sha256": "d6cddaadcdf78096b75ad3fda7414ef0f0999f9b8c5d19e4b7e6f91c5e0ef07c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSchemaDefinition.ts",
+      "sha256": "e60f04379eeeec85d6a14f9fe22c7be320a409b8c7c72bc72c1a30b370f60ce9"
+    },
+    {
+      "path": "sdk/ontology/actions/validateGraphInstance.ts",
+      "sha256": "0b8b28134f2d90c9c33d9e40c449fb67dded1122b9fda624f3c30c66427094fd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dbd904ba425c92f1ffd35a76bc73c1d7e7f7377df4674606d7278fe187bc7056"
+    },
+    {
+      "path": "sdk/ontology/objects/EdgeAttribute.ts",
+      "sha256": "aa49b0d12d7f148caf3dad22cd65af655c9677fe6373567cfd49912b8d406f41"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphInstance.ts",
+      "sha256": "42ece6ecd83223b4d859dad511379ea2443be79f845b3f4d038407f9bac2dd07"
+    },
+    {
+      "path": "sdk/ontology/objects/IncidenceEntry.ts",
+      "sha256": "b1f27d06945d0282a8dbc7e5e68b25c05c6fd12bc33dae90505fb0f8670bf9d9"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "2fc7ec0d81d8e5a39b28a1c9aeb81d2c19fb5ac4349087c8175519b1a975a586"
+    },
+    {
+      "path": "sdk/ontology/objects/SchemaDefinition.ts",
+      "sha256": "cfe09d837628added9ec3b8ee7140238db20b73f78d251e9408d5b8fb856bd4c"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "6e398c3ee04ae15613cd8148e74c7dc3ce7dcd8f434eb2db3422ea2d71d152b5"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationRun.ts",
+      "sha256": "43efd31ebbc5b0f8df755c533ca19690c5e86e98e6ae48574cac17018d24760d"
+    },
+    {
+      "path": "sdk/ontology/objects/VertexPart.ts",
+      "sha256": "11b7d8c37337a02cb2d9dfe2d5266142a62a1a871632818b867113f2dd96b415"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
